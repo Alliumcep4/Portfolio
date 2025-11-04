@@ -1,0 +1,76 @@
+/* Arcane glitch effect ✨ */
+.glitch-arcane {
+  position: relative;
+  display: inline-block;
+  font-size: 4rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #ff00ff;
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+}
+
+/* Duplicamos el texto para crear capas */
+.glitch-arcane::before,
+.glitch-arcane::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: #00ffff;
+  opacity: 0.7;
+  filter: blur(0.5px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+/* Capas con tonos diferentes */
+.glitch-arcane::before {
+  color: #ff00ff;
+  mix-blend-mode: screen;
+  z-index: -1;
+}
+
+.glitch-arcane::after {
+  color: #00ffff;
+  mix-blend-mode: lighten;
+  z-index: -2;
+}
+
+/* Animación suave estilo Arcane */
+.glitch-arcane:hover {
+  animation: arcane-pulse 1.5s infinite ease-in-out alternate;
+}
+
+.glitch-arcane:hover::before {
+  animation: arcane-shift1 0.7s infinite ease-in-out alternate;
+}
+
+.glitch-arcane:hover::after {
+  animation: arcane-shift2 0.7s infinite ease-in-out alternate;
+}
+
+/* Vibración principal */
+@keyframes arcane-pulse {
+  0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  50% { transform: translate(1px, -1px) scale(1.02); filter: brightness(1.4); }
+  100% { transform: translate(-1px, 1px) scale(1); filter: brightness(1); }
+}
+
+/* Desplazamiento de las capas */
+@keyframes arcane-shift1 {
+  0% { transform: translate(-1px, 0); opacity: 0.7; }
+  50% { transform: translate(1px, -1px); opacity: 0.9; }
+  100% { transform: translate(-1px, 1px); opacity: 0.7; }
+}
+
+@keyframes arcane-shift2 {
+  0% { transform: translate(1px, 0); opacity: 0.7; }
+  50% { transform: translate(-1px, 1px); opacity: 0.9; }
+  100% { transform: translate(1px, -1px); opacity: 0.7; }
+}
+
