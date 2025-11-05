@@ -1,76 +1,750 @@
-/* Arcane glitch effect ✨ */
-.glitch-arcane {
-  position: relative;
-  display: inline-block;
-  font-size: 4rem;
-  font-weight: 700;
-  color: #00ffff;
-  text-shadow:
-    0 0 10px #00ffff,
-    0 0 20px #00ffff,
-    0 0 40px #ff00ff;
-  transition: all 0.3s ease;
-  letter-spacing: 2px;
+/* ===========================
+   VARIABLES Y TEMA
+=========================== */
+:root {
+  --primary-cyan: #00ffff;
+  --primary-magenta: #ff00ff;
+  --accent-purple: #9d4edd;
+  --accent-blue: #4cc9f0;
+  --bg-dark: #0a0a0a;
+  --bg-elevated: #1e1e1e;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-radius: 12px;
+  --transition-speed: 0.3s;
+  --glow-cyan: 0 0 10px var(--primary-cyan), 0 0 20px var(--primary-cyan);
+  --glow-magenta: 0 0 10px var(--primary-magenta), 0 0 20px var(--primary-magenta);
+  --glow-mixed: 0 0 15px var(--primary-cyan), 0 0 30px var(--primary-magenta);
 }
 
-/* Duplicamos el texto para crear capas */
-.glitch-arcane::before,
-.glitch-arcane::after {
+/* ===========================
+   RESET Y BASE
+=========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Pixelify Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  text-align: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* ===========================
+   FORMAS GEOMÉTRICAS DE FONDO
+=========================== */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-shapes 20s ease-in-out infinite;
+}
+
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--primary-magenta), transparent);
+  top: -200px;
+  right: -200px;
+}
+
+body::after {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--primary-cyan), transparent);
+  bottom: -250px;
+  left: -250px;
+  animation-delay: -10s;
+}
+
+@keyframes float-shapes {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1);
+  }
+  33% { 
+    transform: translate(50px, -50px) scale(1.1);
+  }
+  66% { 
+    transform: translate(-30px, 30px) scale(0.9);
+  }
+}
+
+/* ===========================
+   HEADER HERO SECTION
+=========================== */
+header#home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100vh;
+  padding: 4rem 8%;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Formas decorativas en el hero */
+header#home::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, var(--accent-purple), var(--primary-magenta));
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  top: 10%;
+  right: 10%;
+  opacity: 0.15;
+  filter: blur(40px);
+  animation: morph 15s ease-in-out infinite;
+  z-index: -1;
+}
+
+header#home::after {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(135deg, var(--primary-cyan), var(--accent-blue));
+  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+  bottom: 15%;
+  left: 5%;
+  opacity: 0.12;
+  filter: blur(40px);
+  animation: morph 12s ease-in-out infinite reverse;
+  z-index: -1;
+}
+
+@keyframes morph {
+  0%, 100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    transform: rotate(0deg);
+  }
+  25% {
+    border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+  }
+  50% {
+    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+    transform: rotate(180deg);
+  }
+  75% {
+    border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+  }
+}
+
+/* ===========================
+   HERO CONTENT
+=========================== */
+.hero-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  z-index: 2;
+  position: relative;
+}
+
+/* Círculos decorativos pequeños */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--primary-cyan), transparent);
+  border-radius: 50%;
+  top: -40px;
+  left: -40px;
+  opacity: 0.4;
+  filter: blur(20px);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% { 
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+}
+
+.hero-left h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  animation: fadeInUp 0.8s ease-out;
+  position: relative;
+}
+
+.hero-left h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-cyan), var(--primary-magenta));
+  box-shadow: var(--glow-mixed);
+  animation: expandWidth 1s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandWidth {
+  from { width: 0; }
+  to { width: 100px; }
+}
+
+.hero-left p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-bottom: 2.5rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.7;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.btn-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* ===========================
+   HERO IMAGE
+=========================== */
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Anillo decorativo alrededor de la foto */
+.hero-right::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 2px solid var(--primary-magenta);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: rotate-ring 20s linear infinite;
+}
+
+.hero-right::after {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 2px dashed var(--primary-cyan);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: rotate-ring 15s linear infinite reverse;
+}
+
+@keyframes rotate-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.profile-img {
+  width: 350px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--primary-magenta);
+  box-shadow: 
+    0 0 30px rgba(255, 0, 255, 0.4),
+    0 0 60px rgba(0, 255, 255, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+  transition: all var(--transition-speed) ease;
+  position: relative;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 0 40px rgba(255, 0, 255, 0.6),
+    0 0 80px rgba(0, 255, 255, 0.4),
+    0 25px 50px rgba(0, 0, 0, 0.6);
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ===========================
+   NEON TEXTOS
+=========================== */
+.neon-text {
+  color: var(--primary-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+/* ===========================
+   BOTONES
+=========================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  color: var(--primary-cyan);
+  background-color: transparent;
+  border: 2px solid var(--primary-cyan);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all var(--transition-speed) ease;
+  border-radius: var(--border-radius);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+  opacity: 0.3;
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  color: var(--primary-magenta);
+  border-color: var(--primary-magenta);
+  text-shadow: var(--glow-magenta);
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ===========================
+   SECCIONES
+=========================== */
+section {
+  padding: 8rem 8%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Formas decorativas en secciones */
+section:nth-child(odd)::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--primary-cyan), transparent);
+  border-radius: 50%;
+  top: 20%;
+  right: -100px;
+  opacity: 0.08;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+section:nth-child(even)::before {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--primary-magenta), transparent);
+  border-radius: 50%;
+  top: 30%;
+  left: -120px;
+  opacity: 0.08;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+section h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  position: relative;
+  display: inline-block;
+}
+
+section h2::before {
+  content: '//';
+  position: absolute;
+  left: -50px;
+  color: var(--primary-cyan);
+  opacity: 0.5;
+  animation: blink 2s ease-in-out infinite;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-cyan), var(--primary-magenta), transparent);
+  box-shadow: 0 0 10px var(--primary-cyan);
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 0.5; }
+  25%, 75% { opacity: 1; }
+}
+
+/* ===========================
+   GRID DE PROYECTOS
+=========================== */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  padding: 2rem 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.project_card {
+  background-color: var(--bg-elevated);
+  border: 2px solid rgba(255, 0, 255, 0.3);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: all var(--transition-speed) ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.project_card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-top: 3px solid var(--primary-cyan);
+  border-left: 3px solid var(--primary-cyan);
+  opacity: 0;
+  transition: opacity var(--transition-speed) ease;
+  z-index: 1;
+}
+
+.project_card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-bottom: 3px solid var(--primary-magenta);
+  border-right: 3px solid var(--primary-magenta);
+  opacity: 0;
+  transition: opacity var(--transition-speed) ease;
+  z-index: 1;
+}
+
+.project_card:hover::before,
+.project_card:hover::after {
+  opacity: 1;
+}
+
+.project_card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-speed) ease;
+}
+
+.project_card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary-magenta);
+  box-shadow: 
+    0 10px 40px rgba(255, 0, 255, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.project_card:hover img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  padding: 1.5rem;
+  background-color: var(--bg-dark);
+  text-align: left;
+  position: relative;
+}
+
+.project-info h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  color: var(--primary-cyan);
+}
+
+.project-info p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ===========================
+   EFECTO GLITCH HOVER SOLO TEXTO
+=========================== */
+/* ===========================
+   GLITCH + NEON PARA TEXTO
+=========================== */
+.glitch-hover {
+  position: relative;
+  display: inline-block;
+  color: var(--primary-cyan);
+  text-shadow: var(--glow-cyan);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-speed) ease;
+  z-index: 1; /* texto arriba */
+}
+
+/* Pseudo-elementos solo para el glitch */
+.glitch-hover::before,
+.glitch-hover::after {
   content: attr(data-text);
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  color: #00ffff;
-  opacity: 0.7;
-  filter: blur(0.5px);
-  transition: all 0.3s ease;
+  display: inline-block;
   pointer-events: none;
+  color: inherit; /* usar color para glitch */
+  text-shadow: none;
+  opacity: 0;
+  z-index: -1; /* DETRÁS del texto real */
 }
 
-/* Capas con tonos diferentes */
-.glitch-arcane::before {
-  color: #ff00ff;
+/* Colores del glitch */
+.glitch-hover::before {
+  color: var(--primary-magenta);
   mix-blend-mode: screen;
-  z-index: -1;
 }
 
-.glitch-arcane::after {
-  color: #00ffff;
+.glitch-hover::after {
+  color: var(--primary-cyan);
   mix-blend-mode: lighten;
-  z-index: -2;
 }
 
-/* Animación suave estilo Arcane */
-.glitch-arcane:hover {
-  animation: arcane-pulse 1.5s infinite ease-in-out alternate;
+/* Hover activa el glitch */
+.glitch-hover:hover::before {
+  opacity: 0.8;
+  animation: glitch-anim-1 0.5s infinite ease-in-out alternate-reverse;
 }
 
-.glitch-arcane:hover::before {
-  animation: arcane-shift1 0.7s infinite ease-in-out alternate;
+.glitch-hover:hover::after {
+  opacity: 0.8;
+  animation: glitch-anim-2 0.5s infinite ease-in-out alternate-reverse;
 }
 
-.glitch-arcane:hover::after {
-  animation: arcane-shift2 0.7s infinite ease-in-out alternate;
+/* Animaciones glitch (sin líneas) */
+@keyframes glitch-anim-1 {
+  0% { clip: rect(0, 100%, 8%, 0); transform: translate(-3px, -2px); }
+  25% { clip: rect(15%, 100%, 25%, 0); transform: translate(3px, 2px); }
+  50% { clip: rect(30%, 100%, 45%, 0); transform: translate(-2px, 1px); }
+  75% { clip: rect(50%, 100%, 65%, 0); transform: translate(2px, -1px); }
+  100% { clip: rect(70%, 100%, 85%, 0); transform: translate(0, 0); }
 }
 
-/* Vibración principal */
-@keyframes arcane-pulse {
-  0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
-  50% { transform: translate(1px, -1px) scale(1.02); filter: brightness(1.4); }
-  100% { transform: translate(-1px, 1px) scale(1); filter: brightness(1); }
+@keyframes glitch-anim-2 {
+  0% { clip: rect(10%, 100%, 20%, 0); transform: translate(2px, -2px); }
+  25% { clip: rect(25%, 100%, 40%, 0); transform: translate(-2px, 2px); }
+  50% { clip: rect(45%, 100%, 60%, 0); transform: translate(2px, 1px); }
+  75% { clip: rect(65%, 100%, 80%, 0); transform: translate(-1px, -1px); }
+  100% { clip: rect(85%, 100%, 100%, 0); transform: translate(0, 0); }
 }
 
-/* Desplazamiento de las capas */
-@keyframes arcane-shift1 {
-  0% { transform: translate(-1px, 0); opacity: 0.7; }
-  50% { transform: translate(1px, -1px); opacity: 0.9; }
-  100% { transform: translate(-1px, 1px); opacity: 0.7; }
+#sparkCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0; /* detrás de todo */
+  mix-blend-mode: screen; /* para un efecto neón */
 }
 
-@keyframes arcane-shift2 {
-  0% { transform: translate(1px, 0); opacity: 0.7; }
-  50% { transform: translate(-1px, 1px); opacity: 0.9; }
-  100% { transform: translate(1px, -1px); opacity: 0.7; }
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  text-align: center;
+  padding: 3rem 8%;
+  border-top: 1px solid rgba(255, 0, 255, 0.3);
+  color: var(--text-secondary);
+  background-color: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
 }
 
+footer p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+footer a {
+  color: var(--primary-cyan);
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+footer a:hover {
+  color: var(--primary-magenta);
+  text-shadow: var(--glow-magenta);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 968px) {
+  header#home {
+    flex-direction: column;
+    padding: 3rem 5%;
+    gap: 3rem;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-left::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .btn-container {
+    justify-content: center;
+  }
+
+  .profile-img {
+    width: 280px;
+  }
+
+  .hero-right::before {
+    width: 340px;
+    height: 340px;
+  }
+
+  .hero-right::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  section {
+    padding: 5rem 5%;
+  }
+
+  section h2::before {
+    position: static;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .projects-container {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  header#home {
+    padding: 2rem 5%;
+  }
+
+  .btn-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+
+  body::before,
+  body::after {
+    opacity: 0.15;
+  }
+}
+
+/* ===========================
+   UTILIDADES
+=========================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-cyan), var(--primary-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

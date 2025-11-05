@@ -4,63 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio_Allium</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 
-<body class="bg-black text-gray-200 font-mono">
+<body>
   <!-- Header -->
-  <header id="home" class="min-h-screen flex flex-col justify-center items-center text-center bg-gradient-to-b from-black via-purple-900/30 to-black">
-    <h1 class="text-6xl md:text-7xl font-bold text-cyan-400 glitch-hover" data-text="Allium">Allium</h1>
-    <p class="mt-2 text-pink-500 text-xl"><i class="fas fa-code"></i> Frontend Developer</p>
-    <div class="flex gap-4 mt-8">
-      <a href="#projects" class="btn">
-        <i class="fas fa-laptop-code"></i> Ver proyectos
-      </a>
-      <a href="#contact" class="btn secondary">
-        <i class="fas fa-envelope"></i> Contactar
-      </a>
+  <header id="home">
+  <div class="hero-left">
+    <h1 class="glitch-hover" data-text="Allium">Allium</h1>
+    <p class="neon-text"><i class="fas fa-code"></i> Frontend Developer</p>
+    <div class="btn-container">
+      <a href="#projects" class="btn"><i class="fas fa-folder-open"></i> Proyectos</a>
+      <a href="#contact" class="btn"><i class="fas fa-envelope"></i> Contactar</a>
     </div>
-  </header>
-
+  </div>
+  <div class="hero-right">
+    <img src="img/i1.jpg" alt="Allium" class="profile-img">
+  </div>
+</header>
+<!--Fin header-->
   <!-- About -->
-  <section id="about" class="py-20 text-center bg-gradient-to-t from-black via-purple-900/20 to-black">
-    <h2 class="text-4xl font-bold text-cyan-300 mb-6"><i class="fas fa-user"></i> About me</h2>
-    <p class="max-w-xl mx-auto text-gray-300 text-lg">
-      Hi, I'm <strong class="text-pink-400">Allium</strong>, a future Frontend Developer passionate about clean design, animations and creative code.
-    </p>
-  </section>
+  <!-- About -->
+<section id="about">
+  <h2 class="glitch-hover" data-text="About me">
+    <i class="fas fa-user"></i> About me
+  </h2>
+  <p>
+    Hi, I'm <strong class="neon-text">Allium</strong>, a future Frontend Developer passionate about clean design, animations and creative code.
+  </p>
+</section>
+<!--fin about-->
 
   <!-- Projects -->
-  <section id="projects" class="py-20 text-center bg-black">
-    <h2 class="text-4xl font-bold text-cyan-300 mb-10"><i class="fas fa-folder-open"></i> Proyectos</h2>
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 px-6 md:px-20">
+  <section id="projects">
+    <h2 class="glitch-hover" data-text="Proyectos"><i class="fas fa-folder-open"></i> Proyectos</h2>
+    <div class="projects-container">
       <!-- Proyecto 1 -->
-      <a href="#" target="_blank" class="project_card group relative overflow-hidden rounded-2xl shadow-lg border border-purple-500/40 hover:scale-105 transition-transform">
-        <img src="img/" alt="Proyecto" class="w-full h-56 object-cover opacity-70 group-hover:opacity-100 transition-opacity">
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black flex flex-col justify-end p-4">
-          <h3 class="text-xl font-bold text-pink-400">Título</h3>
-          <p class="text-gray-300 text-sm">Descripción del proyecto</p>
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
         </div>
       </a>
-    </div>
+<!--proeto 2-->
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
+        </div>
+      </a>
+<!--3-->
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
+        </div>
+      </a>
+      <!--4-->
+
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="project_card">
+        <img src="img/pr.jpg" alt="Proyecto 1">
+        <div class="project-info">
+          <h3 class="neon-text">Título Proyecto</h3>
+          <p>Descripción breve del proyecto.</p>
+        </div>
+      </a>
+   </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="py-20 text-center bg-gradient-to-b from-black via-purple-900/20 to-black">
-    <h2 class="text-4xl font-bold text-cyan-300 mb-6"><i class="fas fa-paper-plane"></i> Contact me</h2>
-    <p class="text-gray-300 mb-6">For work inquiries write me here</p>
-    <div class="flex justify-center gap-6 text-3xl">
-      <a href="mailto:indiana@example.com" class="hover:text-pink-400 transition"><i class="fas fa-envelope"></i></a>
-      <a href="https://github.com" target="_blank" class="hover:text-cyan-400 transition"><i class="fab fa-github"></i></a>
-      <a href="https://linkedin.com" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-linkedin"></i></a>
+  <section id="contact">
+    <h2 class="glitch-hover" data-text="Contact"><i class="fas fa-paper-plane"></i> Contact me</h2>
+    <p class="neon-text">For work inquiries write me here</p>
+    <div class="contact-icons">
+      <a href="mailto:indiana@example.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="text-center py-6 text-sm bg-black border-t border-purple-700/30">
-    <p>© 2025 Allium Cep4 | <i class="fas fa-heart text-pink-400"></i></p>
+  <footer>
+    <p class="neon-text">© 2025 Allium Cep4 | <i class="fas fa-heart"></i></p>
   </footer>
+<script src="script.js"></script>
 </body>
 </html>
